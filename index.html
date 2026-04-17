@@ -1,87 +1,110 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ER. Pradeep Kashyap</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ER. Pradeep Kashyap</title>
 
-  <!-- Bootstrap -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
-  <!-- Tailwind -->
-  <script src="https://cdn.tailwindcss.com"></script>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- AOS Animation -->
-  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<!-- AOS -->
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
 
-  <!-- GSAP -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 
-  <!-- Font -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<!-- Typed.js -->
+<script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
 
-  <style>
-    body {
-      font-family: 'Poppins', sans-serif;
-    }
-    .hero {
-      height: 100vh;
-      background: linear-gradient(135deg, #141e30, #243b55);
-      color: white;
-    }
-    .card:hover {
-      transform: scale(1.05);
-      transition: 0.3s;
-    }
-  </style>
+<!-- Particles -->
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #0f172a;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* Particle Background */
+#particles-js {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+/* Glass Effect */
+.glass {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+}
+
+/* Cursor */
+.cursor {
+  width: 15px;
+  height: 15px;
+  background: cyan;
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow: 0 0 20px cyan;
+}
+
+/* Toggle Button */
+.toggle-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 999;
+}
+</style>
 </head>
 
 <body>
 
-<!-- Navbar -->
-<nav class="navbar navbar-dark bg-dark fixed-top">
-  <div class="container">
-    <span class="navbar-brand">ER. Pradeep</span>
-  </div>
-</nav>
+<div id="particles-js"></div>
+<div class="cursor" id="cursor"></div>
 
-<!-- Hero -->
-<section class="hero flex items-center justify-center text-center">
+<button class="btn btn-light toggle-btn" onclick="toggleMode()">🌙</button>
+
+<!-- HERO -->
+<section class="min-h-screen flex items-center justify-center text-center">
   <div>
     <h1 id="title" class="text-5xl font-bold">ER. Pradeep Kashyap</h1>
-    <p id="subtitle" class="mt-4 text-xl">IT Engineer & Developer</p>
-    <button class="btn btn-warning mt-4">Hire Me</button>
+    <h2 class="mt-4 text-xl">
+      <span id="typing"></span>
+    </h2>
+    <button class="btn btn-warning mt-4 px-4 py-2">Hire Me</button>
   </div>
 </section>
 
-<!-- About -->
-<section class="py-5 text-center" data-aos="fade-up">
+<!-- SERVICES -->
+<section class="py-5 text-center">
   <div class="container">
-    <h2>About Me</h2>
-    <p>I build smart IT solutions, websites, and automation systems.</p>
-  </div>
-</section>
+    <h2 data-aos="fade-up">My Services</h2>
+    <div class="row mt-5">
 
-<!-- Services -->
-<section class="py-5 bg-light text-center">
-  <div class="container">
-    <h2 data-aos="zoom-in">My Services</h2>
-    <div class="row mt-4">
-
-      <div class="col-md-4" data-aos="fade-right">
-        <div class="card p-4 shadow">
+      <div class="col-md-4" data-aos="zoom-in">
+        <div class="glass p-4">
           <h4>Web Development</h4>
         </div>
       </div>
 
-      <div class="col-md-4" data-aos="fade-up">
-        <div class="card p-4 shadow">
+      <div class="col-md-4" data-aos="zoom-in">
+        <div class="glass p-4">
           <h4>Software Solutions</h4>
         </div>
       </div>
 
-      <div class="col-md-4" data-aos="fade-left">
-        <div class="card p-4 shadow">
+      <div class="col-md-4" data-aos="zoom-in">
+        <div class="glass p-4">
           <h4>Networking</h4>
         </div>
       </div>
@@ -90,63 +113,57 @@
   </div>
 </section>
 
-<!-- Projects -->
-<section class="py-5 text-center" data-aos="fade-up">
-  <div class="container">
-    <h2>Projects</h2>
-    <div class="row mt-4">
-
-      <div class="col-md-4" data-aos="flip-left">
-        <div class="card p-3 shadow">POS System</div>
-      </div>
-
-      <div class="col-md-4" data-aos="flip-up">
-        <div class="card p-3 shadow">Gym Management</div>
-      </div>
-
-      <div class="col-md-4" data-aos="flip-right">
-        <div class="card p-3 shadow">RFID System</div>
-      </div>
-
-    </div>
-  </div>
+<!-- CONTACT -->
+<section class="py-5 text-center">
+  <h2 data-aos="fade-up">Contact Me</h2>
+  <button class="btn btn-primary mt-3">Send Message</button>
 </section>
 
-<!-- Contact -->
-<section class="py-5 bg-light text-center" data-aos="zoom-in">
-  <div class="container">
-    <h2>Contact Me</h2>
-    <button class="btn btn-primary mt-3">Send Message</button>
-  </div>
-</section>
+<!-- SCRIPTS -->
 
-<!-- Footer -->
-<footer class="bg-dark text-white text-center py-3">
-  <p>© 2026 ER. Pradeep Kashyap</p>
-</footer>
-
-<!-- AOS Script -->
+<!-- AOS -->
 <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 
 <script>
-  AOS.init({
-    duration: 1000,
-    once: true
-  });
+AOS.init({ duration: 1000 });
 
-  // GSAP Animation
-  gsap.from("#title", {
-    y: -100,
-    opacity: 0,
-    duration: 1
-  });
+// GSAP
+gsap.from("#title", {
+  y: -100,
+  opacity: 0,
+  duration: 1
+});
 
-  gsap.from("#subtitle", {
-    y: 50,
-    opacity: 0,
-    duration: 1,
-    delay: 0.5
-  });
+// Typing Effect
+new Typed("#typing", {
+  strings: ["IT Engineer", "Web Developer", "System Expert"],
+  typeSpeed: 60,
+  backSpeed: 40,
+  loop: true
+});
+
+// Particles
+particlesJS("particles-js", {
+  particles: {
+    number: { value: 80 },
+    size: { value: 3 },
+    move: { speed: 2 },
+    line_linked: { enable: true }
+  }
+});
+
+// Cursor
+const cursor = document.getElementById("cursor");
+document.addEventListener("mousemove", e => {
+  cursor.style.top = e.clientY + "px";
+  cursor.style.left = e.clientX + "px";
+});
+
+// Dark Mode Toggle
+function toggleMode() {
+  document.body.classList.toggle("bg-white");
+  document.body.classList.toggle("text-black");
+}
 </script>
 
 </body>
